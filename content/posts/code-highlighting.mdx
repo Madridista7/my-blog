@@ -1,0 +1,49 @@
+---
+title: "代码高亮与一键复制是怎么实现的"
+description: "本站代码块背后的技术方案：rehype-pretty-code + Shiki 双主题高亮，客户端组件实现复制按钮。"
+date: "2025-04-15"
+tags: ["Next.js", "Shiki"]
+---
+
+代码块是技术博客的刚需。本站的实现分两层：服务端高亮 + 客户端复制。
+
+## 服务端：Shiki 双主题高亮
+
+高亮在构建时完成，零 JS 开销。配置位于文章页的 MDX 插件链中：
+
+```js
+rehypePlugins: [
+  rehypeSlug,
+  rehypeAutolinkHeadings,
+  [
+    rehypePrettyCode,
+    {
+      theme: { light: "github-light", dark: "github-dark" },
+      keepBackground: false,
+    },
+  ],
+],
+```
+
+`theme` 传入 `{ light, dark }` 两个主题后，Shiki 会把两种配色以 CSS 变量（`--shiki-light` / `--shiki-dark`）注入代码元素，页面通过 `.dark` 类切换配色，与全局暗色模式完全同步。
+
+## 客户端：一键复制
+
+复制按钮是一个轻量客户端组件 `CodeBlock`，通过 MDX 的 `pre` 覆盖接入：
+
+```tsx
+const onCopy = async () => {
+  const text = preRef.current?.innerText ?? "";
+  await navigator.clipboard.writeText(text);
+  setCopied(true);
+  setTimeout(() => setCopied(false), 2000);
+};
+```
+
+直接读取 `<pre>` 的 `innerText`，无需维护一份「纯文本」副本，高亮与复制永远一致。
+
+## 关键点
+
+- 高亮发生在 `rehype` 阶段，输出纯 HTML，利于 SEO 与首屏速度
+- 复制按钮默认隐藏，悬停时淡入，移动端常驻显示
+- 样式集中在 `app/globals.css` 中，与 `@tailwindcss/typography` 协同工作

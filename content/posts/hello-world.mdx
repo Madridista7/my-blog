@@ -1,0 +1,57 @@
+---
+title: "你好，世界：博客开张"
+description: "第一篇示例文章，演示这个博客的核心能力：MDX 渲染、目录、代码高亮、一键复制与暗色模式。"
+date: "2025-06-01"
+tags: ["随笔", "MDX"]
+---
+
+欢迎来到我的博客！这是一个基于 Next.js 与 MDX 构建的极简个人博客，这篇文章用来演示它的全部特性。
+
+## 为什么写博客
+
+写作是一种思考方式。把模糊的想法写成清晰的文字，往往比空想更高效。这里会记录技术实践、读书笔记与一些生活随想。
+
+## 站点特性一览
+
+### 目录与锚点
+
+文章页右侧会自动生成本文目录（h2 / h3），点击可平滑滚动到对应位置；把鼠标悬停在标题上会出现 `#` 锚点链接。
+
+### 代码高亮与一键复制
+
+代码块由 Shiki 渲染，支持 40+ 语言。把鼠标移到代码块右上角，会出现「复制」按钮：
+
+```ts
+import { useCallback, useState } from "react";
+
+export function useCopy() {
+  const [copied, setCopied] = useState(false);
+  const copy = useCallback(async (text: string) => {
+    await navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }, []);
+  return { copied, copy };
+}
+```
+
+### 表格与 GFM 语法
+
+| 特性 | 状态 | 说明 |
+| --- | --- | --- |
+| MDX | ✅ | 组件即内容 |
+| GFM 表格 | ✅ | remark-gfm |
+| 代码高亮 | ✅ | rehype-pretty-code |
+| 暗色模式 | ✅ | next-themes |
+
+### 引用与列表
+
+> 简单是终极的复杂。
+
+- 保持简洁
+- 关注内容本身
+- 持续写作
+
+## 结语
+
+你可以删除本文，然后在 `content/posts/` 目录下创建自己的文章。祝你写作愉快！

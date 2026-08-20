@@ -1,0 +1,35 @@
+---
+title: "MDX：在 Markdown 里写组件"
+description: "MDX 让你在文章中直接使用 React 组件。本文介绍如何在内容中嵌入 JSX 与复用站点组件。"
+date: "2025-05-10"
+tags: ["MDX", "React"]
+---
+
+MDX 是 Markdown 的超集：除了常规语法，你可以在正文里直接写 JSX 表达式与组件。
+
+## 行内表达式
+
+在 `{}` 中写 JavaScript 表达式，例如 `1 + 1 = {1 + 1}`，会渲染成 1 + 1 = 2。
+
+## 直接使用 JSX
+
+不需要任何配置，正文里就能写元素：
+
+```jsx
+<blockquote style={{ borderLeft: "4px solid #525252", paddingLeft: "1rem" }}>
+  这是一段用 JSX 书写的引用。
+</blockquote>
+```
+
+## 复用全局组件
+
+本站把常用组件（如代码块、链接等）统一配置在 `components/MDXComponents.tsx`。想要在文章里使用自己的组件，有两个办法：
+
+1. **全局覆盖**：在 `MDXComponents.tsx` 里注册，所有文章自动可用
+2. **按文章导入**：在 MDX 顶部写 `import` 语句（需要自行引入对应依赖）
+
+## 注意
+
+- MDX 中 JSX 属性使用驼峰命名（`className` 而非 `class`）
+- 单行表达式直接写在 `{}` 里，多行逻辑建议拆到组件中
+- 不要嵌套未闭合的标签，MDX 会报编译错误

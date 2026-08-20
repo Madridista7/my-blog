@@ -1,0 +1,53 @@
+---
+title: "如何写一篇文章：Frontmatter 与 MDX 语法"
+description: "本站文章的写法说明：frontmatter 字段、文件命名规则，以及常用的 Markdown / MDX 语法。"
+date: "2025-05-25"
+tags: ["指南", "MDX"]
+---
+
+在 `content/posts/` 下新建一个 `.mdx` 文件，文件名就是文章的 slug（URL 的最后一段），例如 `my-first-post.mdx` 对应 `/posts/my-first-post`。
+
+## Frontmatter 字段
+
+文件开头的 `---` 之间是文章元信息，支持四个字段：
+
+```yaml
+---
+title: "文章标题"
+description: "一句话摘要，用于列表卡片与 SEO"
+date: "2025-05-25"
+tags: ["Next.js", "MDX"]
+---
+```
+
+其中 `date` 会用于排序（倒序展示），`tags` 会出现在卡片、文章页与归档页筛选中。
+
+## 常用语法速查
+
+### 行内代码与代码块
+
+行内代码用反引号：`console.log("hi")`。代码块指定语言即可高亮：
+
+```bash
+npm run dev
+```
+
+### 标题层级
+
+`##` 与 `###` 会进入右侧目录，`####` 及以下不会。
+
+### 链接
+
+外链会在新窗口打开：
+
+[Next.js 官方文档](https://nextjs.org/docs)
+
+### 强调
+
+**加粗**、*斜体*、~~删除线~~ 都支持。
+
+## 提示
+
+- 正文中不要写 `<`、`&` 等特殊字符的裸文本，需要时用 HTML 实体
+- 想要给代码块加标题，可以用 ` ```ts title="example.ts"` 语法
+- 想引用 React 组件，直接在正文里写 JSX 即可（MDX 特性）

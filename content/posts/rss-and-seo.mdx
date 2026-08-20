@@ -1,0 +1,49 @@
+---
+title: "SEO 三件套：Sitemap、RSS 与 Robots"
+description: "Next.js App Router 自动生成 sitemap.xml、rss.xml 与 robots.txt 的实现方式，以及上线前的检查清单。"
+date: "2025-04-02"
+tags: ["SEO", "Next.js"]
+---
+
+App Router 把 SEO 相关的文件变成了「路由」，无需插件，构建时自动生成。
+
+## sitemap.xml
+
+`app/sitemap.ts` 返回站点所有 URL，文章列表会随内容自动更新：
+
+```ts
+export default function sitemap(): MetadataRoute.Sitemap {
+  const posts = getAllPosts();
+  return [
+    { url: siteConfig.url, changeFrequency: "daily", priority: 1 },
+    ...posts.map((post) => ({
+      url: `${siteConfig.url}/posts/${post.slug}`,
+      lastModified: new Date(post.date),
+    })),
+  ];
+}
+```
+
+## rss.xml
+
+`app/rss.xml/route.ts` 是一个 GET 路由，返回标准的 RSS 2.0 XML。文章新增后订阅者会自动收到更新。
+
+## robots.txt
+
+`app/robots.ts` 声明抓取规则并指向 sitemap：
+
+```ts
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: `${siteConfig.url}/sitemap.xml`,
+  };
+}
+```
+
+## 上线检查清单
+
+- [ ] 在 `lib/site.ts` 中把站点名、作者、简介改成自己的
+- [ ] 部署后设置 `NEXT_PUBLIC_SITE_URL` 为真实域名（否则链接是 localhost）
+- [ ] 访问 `/sitemap.xml`、`/rss.xml`、`/robots.txt` 确认返回 200
+- [ ] 用 Google Search Console 提交站点，验证 sitemap
